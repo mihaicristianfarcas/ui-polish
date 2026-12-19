@@ -41,3 +41,7 @@ node scripts/check-ui.mjs path/to/src
 This is my taste, not a standard. Fork it and change the blue, the sizes and whatever else you disagree with. The structure is the useful part.
 
 Notes on your own projects can go in `references/projects.local.md`. The skill reads that file, and git ignores it.
+
+## Licence
+
+[MIT](LICENSE)
