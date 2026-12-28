@@ -1,6 +1,6 @@
 ---
 name: ui-polish
-description: Mihai's own UI rules, gathered from the polishing work in real projects, such as asides, Helio and mihaicristian.dev. Use for ANY UI work in any project, web, native (GPUI, SwiftUI) or landing page - building a screen or component, restyling, fixing spacing, type, colour or alignment, writing interface text, adding hover, motion, loading or empty states, setting up design tokens, or reviewing and polishing what exists. Covers one source of truth for every value, 3-4 text sizes, a few named distances, one soft-blue accent, commas instead of middots, no layout shift, calm hover and motion, and a final checklist with a script that finds violations. Use it even when only a small visual tweak is asked for.
+description: Mihai's UI rules, gathered from polishing work in real projects. Use for ANY UI work in any project, web, native (GPUI, SwiftUI) or landing page - building a screen or component, restyling, fixing spacing, type, colour or alignment, writing interface text, adding hover, motion, loading or empty states, setting up design tokens, or reviewing and polishing what exists. Covers a centralized design system as the single source of truth, reusing existing tokens and asking before adding new ones, 3-4 text sizes, a few named distances, a restrained palette, commas instead of middots, no layout shift, calm hover and motion, and a final checklist with a script that finds violations. Use it even when only a small visual tweak is asked for.
 ---
 
 # UI polish
@@ -16,17 +16,17 @@ The taste in one line: **few values, each with one meaning; nothing on screen th
 3. This skill.
 4. Other design skills and general good practice.
 
-Where a project has its own font, palette or sizes, keep them and apply the *structure* here: few values, named by job, in one place. The numbers in this skill are the defaults for a project that has none.
+Every project has its own look — palette, font, scale and corners — kept in its own tokens file. This skill governs the **structure**: few values, named by job, in one place, reused everywhere. Never force one project's look onto another.
 
 ## How to work
 
-1. **Find the source of truth.** Look for `tokens.*`, `theme.*`, `:root`, a `Theme` struct, a design doc, and the shared components. Read them before writing anything. If there's none, make one first from [assets/tokens.css](assets/tokens.css) and [references/tokens.md](references/tokens.md).
+1. **Find the source of truth.** Look for `tokens.*`, `theme.*`, `:root`, a `Theme` struct, a design doc, and the shared components. Read them before writing anything. If there's none yet, agree on the project's palette, font, scale and corners with the user, then create one using [assets/tokens.css](assets/tokens.css) and [references/tokens.md](references/tokens.md) as a structural template.
 2. **Look for the component that already exists.** The same thing is the same component everywhere. If the user points at a part of the app as the example, reuse that exact part, don't design a variation of it.
-3. **Build it from tokens and shared components.** Read the reference for what you're touching (table below).
+3. **Reuse existing tokens and components.** Read the reference for what you're touching (table below). Do not invent new colours, sizes, spaces, corners or durations on your own — if nothing existing fits, **ask the user first** before adding a new token.
 4. **Fix the cause, everywhere.** A wrong gap is fixed in the container or the token, never with a measured number on one element. Then look for the same defect in the rest of the app and fix it there too.
 5. **Check it**: run the script, then go through the checklist at the end.
 
-When a design choice is open and the project doesn't answer it, ask. When it's answered here, don't ask, just do it. A redesign changes structure people can see, not only token values.
+When a visual choice is open and the project doesn't answer it — including adding a new token or choosing a new project's palette, font or corner radius — ask. When a structural rule is answered here, don't ask, just do it. A redesign changes structure people can see, not only token values.
 
 | Touching | Read |
 | --- | --- |
@@ -44,8 +44,9 @@ A whole new screen or a full polish pass touches all of them: read them all. If 
 
 ### One source of truth
 - Every colour, size, space, font, corner, shadow, layer, duration and curve is set in **one file**. Nothing outside it holds a raw value: no hex, no px, no ms, no `p-[13px]`.
-- Names say what a value is **for**, not what it looks like. Need a value? Use the token with the same job. Add one only when none has that job, and say why in a comment.
-- As few as possible. A shade or a size almost like another is noise.
+- Names say what a value is **for**, not what it looks like. Always reuse the existing token with the same job.
+- **Ask before adding.** Never introduce a new colour, text size, spacing step, corner radius, shadow or duration on your own. If no existing token fits, ask the user first, explain why existing ones fall short, and document the reason in a comment once approved.
+- As few as possible. A shade, size or radius almost like another is noise.
 - No hardcoded number where a shared `gap` or structure can do it.
 
 ### Type
@@ -56,15 +57,15 @@ A whole new screen or a full polish pass touches all of them: read them all. If 
 - Easily readable: larger rather than smaller, and 16px at least in a web app and in anything typed into on a touchscreen.
 
 ### Space
-- **A few distances, each meaning one relation**, chosen by how two things relate and never by eye. Defaults: 8 inside a control, 16 for what belongs together, 24 around and between cards, 48 between parts of a page.
+- **A few distances, each meaning one relation**, chosen by how two things relate and never by eye (for example: tight inside a control, group for what belongs together, inside around/between cards, apart between parts of a page).
 - The container sets the gap. Children have no margins of their own.
 - The user measures from **ink to ink** with a ruler on the screen, and sees 2px. Equal gaps are equal on the glyphs, not only in the CSS.
 - Top padding equals bottom padding. Left edges line up from header to footer.
 
 ### Colour
-- Neutrals plus **one soft blue**: `#c2d6f6` fills, `#d1dff6` highlights, `#92b6f0` lines and hover on white, `#16213a` for words on them. Green, orange and red only for status. Each colour means one thing.
-- Grays are nearly colourless. A warm gray that turns yellow is wrong.
-- Light and dark are both finished work, and both meet 4.5:1 for text. The status colours and `#92b6f0` don't as words on white: see tokens.md.
+- Neutrals plus **one accent family**, each shade named for its job (fill, soft highlight, line/ring, text on accent). Green, amber/orange and red only for status. Each colour means one thing.
+- Grays are few and nearly colourless (two surfaces above the page and two text levels are usually enough). A warm gray that turns yellow is wrong.
+- Light and dark are both finished work, and both meet 4.5:1 for text. Check contrast on status colours and accent lines too: see tokens.md.
 
 ### Words
 - **No middots (`·`) and no bullets between words. Use commas**, or parentheses for a status.
@@ -80,7 +81,7 @@ A whole new screen or a full polish pass touches all of them: read them all. If 
 
 ### Controls
 - Everything on one row has exactly the same height: field, button, select, stepper, mic, key badge.
-- Few corner sizes, chosen by what a thing is. Nested corners follow each other: outer = inner + the gap. Buttons are rounded squares. No circle inside a circle.
+- Few corner sizes, chosen by what a thing is and kept in the tokens file. Nested corners follow each other: outer = inner + the gap. No circle inside a circle.
 - Selected is stronger than hover. Menus are as wide as their button.
 
 ### Stability
@@ -119,7 +120,7 @@ node <this skill's folder>/scripts/check-ui.mjs <src> [--tokens <token file>] [-
 
 Then, from the running app where you're able and allowed to look at it:
 
-- [ ] No new text size, space, gray, corner or duration, or a clear reason for it in the tokens file.
+- [ ] No new text size, space, colour, corner or duration was added without asking the user first and placing it in the tokens file.
 - [ ] Same kind of thing, same component, size, colour and name, here and on the other pages.
 - [ ] Equal gaps measured ink to ink. Controls on a row have equal heights. Left edges line up.
 - [ ] Light and dark. Wide desktop (1440), tablet, phone (390). Nothing cut off, no sideways scroll.

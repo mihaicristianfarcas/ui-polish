@@ -10,11 +10,11 @@ The newer or more general decision, already worked out:
 | Smooth scrolling? | No. Native scrolling, and links jump. A glide only when asked for on that page |
 | Skeletons? | Only for real waits on a network, after 100 ms, at the exact size. Never in a local app |
 | Lazy loading? | No, except for pictures hidden until asked for |
-| Underlined links? | Not on links that stand alone: medium weight, soft blue on hover. Inside running text a faint one is fine |
+| Underlined links? | Not on links that stand alone: medium weight, accent colour on hover. Inside running text a faint one is fine |
 | Centred or left? | Left, and the same through a whole set |
 | Fading edges? | In an app's scroll areas, only while there's more. Not over a landing page's hero |
 | Hairlines? | Between rows of a list and around fields and cards. Not between sections |
-| Buttons as pills? | Rounded squares. A pill only where a project already uses it for one purpose |
+| Buttons as pills? | Follow the project's control radius token. Don't mix pills and rounded buttons unless pills have one distinct job |
 | Must all spacing be equal? | All spacing with the same meaning is equal. Different meanings may differ |
 | Optical corrections? | After the structure is right, for one glyph, with a comment. Never a pile of them |
 | A light theme only? | Fine for a landing page that decided so. Apps have both |

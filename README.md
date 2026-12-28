@@ -24,7 +24,7 @@ Claude then uses it for any UI work, or when you type `/ui-polish`. Other agents
 | [words.md](references/words.md) | Commas, no middots, and plain short sentences |
 | [mobile-and-landing.md](references/mobile-and-landing.md) | Phones, landing pages and product pictures |
 | [decisions.md](references/decisions.md) | Where two rules seem to disagree, and what I've rejected |
-| [tokens.css](assets/tokens.css) | A starter file for a project that has no tokens yet |
+| [tokens.css](assets/tokens.css) | A starter token template for a project that has no tokens yet |
 
 ## The checker
 
@@ -38,7 +38,7 @@ node scripts/check-ui.mjs path/to/src
 
 ## Make it yours
 
-This is my taste, not a standard. Fork it and change the blue, the sizes and whatever else you disagree with. The structure is the useful part.
+This is my taste, not a standard. Fork it and change whatever you disagree with. The structure — one source of truth, reusing what's there, asking before adding new values — is the useful part.
 
 Notes on your own projects can go in `references/projects.local.md`. The skill reads that file, and git ignores it.
 

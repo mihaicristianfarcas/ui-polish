@@ -12,12 +12,14 @@
 
 In the user's words: one size between the lines of a paragraph, one between the items of a grid or flex container, one between a title or figure and its description, and only a few on the whole page. They don't all have to be identical, just consistent by what the space separates.
 
-| Relation | App | One-column site |
+Use the project's own spacing tokens. Here is one example of a four-step scale:
+
+| Relation | Example (web app) | One-column site |
 | --- | --- | --- |
 | Inside a control, between buttons, a name and its detail | 8 | |
 | Belongs together: a heading and what's under it, the fields of a form | 16 | half the item gap |
-| Around what's on a card, between its groups, between cards | 24 | item gap (24) |
-| Between the parts of a page | 48 | section gap (72 to 88) |
+| Around what's on a card, between its groups, between cards | 24 | item gap |
+| Between the parts of a page | 48 | section gap |
 
 - To choose: name the relation, take its distance. If two things look wrong with the right distance, the relation or the structure is wrong.
 - The container spaces its children with `gap`. A component has no outer margin, so it can sit anywhere.
@@ -52,9 +54,9 @@ Measure in the browser with a `Range` around the text and the font's metrics, or
 
 ## Type
 
-Web app defaults. Only four sizes, six named styles:
+Define three or four text sizes in the project's tokens file, each bundling size, line height, tracking and weight. For example, a four-size web scale might have:
 
-| Style | Size | Line | Weight | For |
+| Style | Example size | Line | Weight | For |
 | --- | --- | --- | --- | --- |
 | title | 36 | 1.15 | 600 | One on each page |
 | heading | 24 | 1.3 | 600 | A part of a page |

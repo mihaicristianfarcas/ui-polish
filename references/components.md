@@ -22,7 +22,7 @@
 
 ## Sizes
 
-- Everything on a row has the same height: text field, button, icon button, select, stepper, mic, key badge. Web 44, or 36 for small ones on a pointer screen. Dense native apps 26.
+- Everything on a row has the same height: text field, button, icon button, select, stepper, mic, key badge. Web touch targets are 44px at least; pointer-only or dense native apps use their own control-height token.
 - The buttons of a dialog are the same size: Cancel is as wide as Pair.
 - A field is as wide as its neighbours on the rows above and below.
 - The visible size and the target are two things. Extend the target with padding or a pseudo-element before making the control look bigger.
@@ -30,12 +30,12 @@
 ## Buttons and links
 
 - One accent button on a page. Others are gray, or plain text in the toolbar.
-- Rounded squares, not pills, and not circles.
+- Use the project's control radius token consistently; don't mix pills, sharp corners and rounded buttons arbitrarily.
 - Words say what happens: "Delete project", not "OK". No arrow, chevron or sparkle after them. An icon goes before the words only if it tells something (a platform's mark on a download).
 - A destructive action asks first only when it can't be undone.
 - A button that's working keeps its width and place, shows a spinner and says what it's doing.
 - Copy buttons turn into a tick for as long as "Copied" holds.
-- Links that stand alone: medium weight, no underline, soft blue on hover. No corner arrows. Inside running text, where medium weight is too heavy, a faint underline is fine.
+- Links that stand alone: medium weight, no underline, accent colour on hover. No corner arrows. Inside running text, where medium weight is too heavy, a faint underline is fine.
 - A control that can't work here isn't shown. One that can't work *yet* is disabled, and the reason is near it.
 
 ## Fields
@@ -60,7 +60,7 @@
 
 - The whole card or row is the target, and links inside it still work on their own.
 - The selected one highlights the card itself, not a dot beside it.
-- A card has padding equal on all sides (24) and one corner token. Its text moves with it.
+- A card has equal padding on all sides (using the card-padding token) and one corner token. Its text moves with it.
 - Sheets take over the keyboard, close with Esc and with a press outside, and put focus back where it was. A press outside a small panel closes it *and* does what was pressed.
 - The page behind a sheet doesn't scroll or move.
 - Panels can be dragged to a width, remember it, and go back to the default on a double click.

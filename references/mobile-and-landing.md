@@ -10,7 +10,7 @@ Layout is designed at every size, the iPad in between included. It isn't the des
 - Anything typed into is 16px or larger, so Safari doesn't zoom.
 - Nothing opens the keyboard by itself. Sheets with a field stay above the keyboard, and the page behind doesn't move.
 - App navigation at the bottom, within reach. Dialogs become sheets from the bottom.
-- The sides of the page are one token (24, or 16 when tight), equal left and right, and the same on every section.
+- The sides of the page use one page-gutter token, equal left and right, and the same on every section.
 - Controls that wrap onto more lines align left.
 - No sideways scroll at 320px. Long words, URLs and domains break. Titles don't run under icons.
 - Dates and counts stay beside their titles. A table becomes blocks rather than breaking words in narrow columns.
