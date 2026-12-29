@@ -1,104 +1,108 @@
-/* Structural template for the single source of truth. Every colour, size, space, corner, shadow,
-   layer and motion value belongs here, and nothing outside this file holds a raw value.
+/* The single source of truth. Nothing outside this file holds a raw value.
 
-   Fill in the project's own palette, font, scale and corners (ask the user if not decided yet).
-   Names say what a value is for, not what it looks like. Reuse what's here; ask the user before
-   adding a new token. Delete any slots this project doesn't use. */
+   Fill in the project's own palette, font, scale and corners. Ask the user if they aren't decided.
+   Names say what a value is for. Reuse what's here, and ask before adding. Delete what isn't used. */
 
 :root {
   color-scheme: light dark;
 
-  /* Colour. Two surfaces above the page, two text levels, one accent family. Set per project. */
-  --page: /* <light page background> */;
-  --surface: /* <sits back: fields, most cards, row hover> */;
-  --raised: /* <stands out: second buttons, selected row, hairlines> */;
-  --text: /* <primary text, >= 4.5:1 on page and surface> */;
-  --muted: /* <secondary text: dates, counts, hints, >= 4.5:1> */;
+  /* Neutrals */
+  --page: /* page background */;
+  --surface: /* fields, cards, row hover */;
+  --raised: /* secondary buttons, selected row, hairlines */;
+  --muted: /* text about the content, 4.5:1 on page and surface */;
+  --text: /* primary text */;
 
-  --accent: /* <main action and selected fill> */;
-  --accent-soft: /* <highlight behind words, text selection, tinted surface> */;
-  --accent-line: /* <accent as a line, ring, caret or link hover> */;
-  --on-accent: /* <words and icons on accent and accent-soft, >= 4.5:1> */;
+  /* Accent, one family */
+  --accent: /* main action, selected */;
+  --accent-soft: /* highlight behind words, text selection */;
+  --accent-line: /* line, ring, caret, link hover */;
+  --on-accent: /* text on accent, 4.5:1 */;
 
-  /* Status. For dots, icons and tints; check contrast before using directly for small text. */
-  --fresh: /* <on, done, connected> */;
-  --attention: /* <needs you, warning> */;
-  --danger: /* <wrong, destructive> */;
-  --scrim: /* <modal backdrop, e.g. rgb(0 0 0 / 0.35)> */;
+  /* Status */
+  --done: /* on, done, connected */;
+  --attention: /* needs the reader */;
+  --danger: /* failed, destructive */;
 
-  /* Type. Three or four sizes, set per project. A style sets size, line, tracking and weight together. */
-  --font: /* <project sans font stack> */;
+  --scrim: /* behind dialogs */;
+
+  /* Tints, only if the reader has to tell kinds apart. One hue, one meaning, six at most.
+     Name each for its meaning and say it here. Delete if unused.
+     --tint-<meaning>-hue: 300;   what it means */
+  --tint-fill: 0.93 0.03; /* lightness and strength, the same for every tint */
+  --tint-ink: 0.42 0.07;
+  /* .tag-<meaning> {
+       background: oklch(var(--tint-fill) var(--tint-<meaning>-hue));
+       color: oklch(var(--tint-ink) var(--tint-<meaning>-hue)); } */
+
+  /* Type: four sizes at most. A style sets size, line and weight together. */
+  --font: /* sans stack */;
   --font-code: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
-  --weight-text: 400;
-  --weight-label: 500;
-  --weight-title: 600;
-  --type-title: var(--weight-title) /* <size>/<line-height> */ var(--font);
-  --type-heading: var(--weight-title) /* <size>/<line-height> */ var(--font);
-  --type-body: var(--weight-text) /* <size>/<line-height> */ var(--font);
-  --type-label: var(--weight-label) /* <size>/<line-height> */ var(--font);
-  --type-small: var(--weight-text) /* <size>/<line-height> */ var(--font); /* >= 16px for touch inputs */
-  --track-title: -0.02em;
-  --track-heading: -0.01em;
+  --type-title: 600 /* size/line */ var(--font);
+  --type-heading: 600 /* size/line */ var(--font);
+  --type-label: 500 /* same size as body */ var(--font);
+  --type-body: 400 /* size/line, 16px at least on the web */ var(--font);
+  --type-small: 400 /* size/line */ var(--font);
+  --track-title: -0.02em; /* title and heading */
 
-  /* Space. A few named distances, chosen by relation, never by eye. Set per project. */
-  --space-tight: /* <inside a control, between buttons, a name and its detail> */;
-  --space-group: /* <belongs together: heading + body, form fields> */;
-  --space-inside: /* <around card content, between groups, between cards> */;
-  --space-apart: /* <between parts of a page> */;
+  /* Space: four distances, chosen by relation */
+  --space-tight: /* inside a control, a name and its detail */;
+  --space-group: /* belongs together */;
+  --space-inside: /* card padding, between cards, page sides */;
+  --space-apart: /* between parts of a page */;
 
-  /* Dimensions. Set per project. */
-  --control: 2.75rem; /* 44px touch target floor on web */
-  --control-small: /* <pointer-only compact control height> */;
-  --icon: /* <default icon size> */;
-  --column: /* <page width shared by header, content and footer> */;
-  --measure: /* <max width of running text> */;
-  --edge-fade: 1.25rem;
+  /* Sizes */
+  --control: 2.75rem; /* 44px, the touch minimum */
+  --control-small: /* pointer only */;
+  --icon: /* beside body text */;
+  --icon-small: /* beside small text */;
+  --column: /* page width */;
+  --measure: /* running text */;
 
-  /* Corners, named by what a thing is. Set per project; keep nested corners concentric (outer = inner + gap). */
-  --radius-mark: /* <tags, keys> */;
-  --radius-control: /* <buttons, inputs, selects> */;
-  --radius-surface: /* <cards, pictures, menus, panels> */;
-  --radius-full: 999px; /* switches, dots and thin lines only */
+  /* Corners, by what a thing is. Works best when surface = control + space-tight. */
+  --radius-mark: /* tags, keys */;
+  --radius-control: /* buttons, fields */;
+  --radius-surface: /* cards, menus, dialogs */;
+  --radius-full: 999px; /* switches, avatars, dots */
 
-  /* Lines and shadows. One hairline weight. Shadows only under what floats, and soft. */
+  /* Lines and shadows */
   --hairline: 1px solid var(--raised);
   --focus-ring: 3px solid var(--accent-line);
   --focus-offset: 2px;
-  --shadow-float: /* <soft shadow for menus/popovers> */;
-  --shadow-lift: /* <soft shadow for sheets/dialogs> */;
+  --shadow-menu: /* soft */;
+  --shadow-dialog: /* soft */;
 
   /* Layers */
-  --layer-raised: 1;
+  --layer-sticky: 1;
   --layer-menu: 10;
-  --layer-sidebar: 20;
-  --layer-sheet: 30;
-  --layer-notice: 40;
+  --layer-dialog: 20;
+  --layer-notice: 30;
 
-  /* Motion. Leaving is quicker than arriving. */
+  /* Motion */
+  --fast: 150ms; /* hover, press, fades, leaving */
+  --enter: 240ms; /* menus, popovers, appearing */
+  --move: 320ms; /* dialogs, drawers, changing places */
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
   --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
-  --press: 140ms; /* press and hover */
-  --exit: 150ms;
-  --enter: 240ms;
-  --page-fade: 140ms; /* opacity only */
-  --stagger: 30ms; /* six steps at most, the rest arrive with the last */
-  --rise: 8px; /* nothing travels further than this to appear */
+  --stagger: 30ms;
+  --rise: 8px;
   --press-scale: 0.97;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --page: /* <dark page background> */;
-    --surface: /* <dark surface> */;
-    --raised: /* <dark raised surface> */;
-    --text: /* <dark primary text> */;
-    --muted: /* <dark secondary text> */;
-
-    --accent-line: /* <dark accent line/hover> */;
-
-    --fresh: /* <dark fresh> */;
-    --attention: /* <dark attention> */;
-    --danger: /* <dark danger> */;
-    --scrim: /* <dark modal backdrop, e.g. rgb(0 0 0 / 0.6)> */;
+    --page: /* */;
+    --surface: /* */;
+    --raised: /* */;
+    --muted: /* */;
+    --text: /* */;
+    --accent-line: /* */;
+    --done: /* */;
+    --attention: /* */;
+    --danger: /* */;
+    --scrim: /* */;
+    --tint-fill: 0.32 0.04;
+    --tint-ink: 0.88 0.05;
   }
 }

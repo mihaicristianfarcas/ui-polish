@@ -1,146 +1,107 @@
-# Tokens, colour and the single source of truth
+# Tokens and colour
 
-## Contents
-- Where the values live
-- Adding a token
-- Colour
-- Corners, lines, shadows, glass
-- Starter structure, web and native
-- Keeping it true with a lint
-
-## Where the values live
+## Where values live
 
 One file per product. Everything else reads it.
 
 | Stack | Source of truth |
 | --- | --- |
-| Plain HTML and CSS | `:root` at the top of the one stylesheet. Start from [../assets/tokens.css](../assets/tokens.css) |
-| React with Tailwind v4 | `tokens.ts`, turned into CSS by a small script, so components and motion code read the same numbers. Tailwind's own scales are switched off with `--*: initial`, so a class that no token makes doesn't exist |
-| Astro or several components | One global stylesheet with the tokens. Component styles use only `var(--…)` |
-| GPUI, SwiftUI | One module with `Theme` (colours), `Type`, `Radius`, `Metrics` (heights, widths), `Layer` |
+| HTML and CSS, Astro, Vue, Svelte | `:root` in one global stylesheet, from [../assets/tokens.css](../assets/tokens.css) |
+| Tailwind v4 | `@theme`, with the default scales turned off (`--text-*: initial` and so on) |
+| React with motion in JavaScript | `tokens.ts` that also generates the CSS, so both read the same numbers |
+| SwiftUI, Compose, GPUI and other native | One theme module: colours, type styles, spaces, radii, control sizes, motion |
+| React Native | One `theme.ts`, used by every `StyleSheet` |
 
-What belongs there: colours, text sizes, weights, line heights, tracking, spaces, control heights, icon sizes, page and panel widths, corners, hairlines, shadows, layers, breakpoints, durations, curves, springs, staggers, and any time passed to a timer.
+It holds colours, type styles, spaces, control and icon sizes, page widths, corners, hairlines, shadows, layers, breakpoints, durations and curves.
 
-Dark mode is only the other half of the colour tokens. Components never ask which theme is on. If one has to, a token is missing.
-
-A `/system` page (or a demo mode in a native app) that shows every token and component, built from the real ones, pays for itself. Keep it out of the way of users.
+Dark mode is a second value for the same colour tokens. Components never ask which theme is on. If one has to, a token is missing.
 
 ## Adding a token
 
-1. Say what the value is for. Is there already a token with that job? Use it, even if it's 2px away from what you had in mind.
-2. No? Is the thing itself needed, or is it a variant nobody asked for?
-3. Still needed: **ask the user before adding it.** Show which existing tokens came closest and why none fits. Once approved, add it to the tokens file with a name for its job and a comment saying why the others don't do.
+1. Name the job. If a token has that job, use it.
+2. If the thing is a variant nobody asked for, drop the variant.
+3. Otherwise ask the user: show the closest tokens and why they don't fit.
+4. Once approved, add it with a comment saying what it's for.
 
-A value used in one place isn't a reason for a token name like `--card-title-margin`. It's usually a sign that the structure is wrong. When two gaps must match, let them come from **one** value: the same flex container, or `gap: inherit`. A literal that was measured until it looked right will be wrong after the next change.
+When two gaps must match, take both from one value: the same container's `gap`, or `gap: inherit`. A number adjusted until it looked right is wrong after the next change.
 
-Delete tokens, sizes and component variants that nothing uses.
+Delete tokens and variants that nothing uses.
 
-## Colour
+## Neutrals
 
-Each project defines its own palette in its tokens file. Keep the **roles** small and consistent — never carry another project's hex values over by default.
-
-### Accent
-One accent family per product, broken into at most four roles:
-
-| Role | Job |
+| Token | Job |
 | --- | --- |
-| `--accent` | The main action, what's picked, the switch that belongs to the accent |
-| `--accent-soft` | Highlight behind words, text selection, a tinted surface |
-| `--accent-line` | The accent as a line, ring, caret or link hover (tuned for contrast on the page background) |
-| `--on-accent` | Words and icons sitting on `--accent` or `--accent-soft`, meeting 4.5:1 |
+| `--page` | The page background |
+| `--surface` | Fields, cards, the row under the pointer |
+| `--raised` | Secondary buttons, the selected row, hairlines |
+| `--muted` | Text about the content: dates, counts, hints |
+| `--text` | Everything else that is read |
 
-Don't invent extra accent shades outside these roles. If a chart or logo needs intermediate steps, define them explicitly with the user.
+- Grays are nearly colourless. A warm gray must not look yellow.
+- Surfaces step up one at a time: page, card, control on the card.
+- Hover is a solid step to the next surface. A translucent tint looks different on each background.
 
-### Neutrals
+## Accent
 
-| Role | Job |
+| Token | Job |
 | --- | --- |
-| `--page` | Page background, and what floats over it |
-| `--surface` | Sits back: fields, most cards, the row under the pointer |
-| `--raised` | Stands out: second buttons, the selected row, hairlines |
-| `--muted` | About the text: dates, counts, hints |
-| `--text` | Primary text |
+| `--accent` | The main action, what is selected |
+| `--accent-soft` | A highlight behind words, text selection |
+| `--accent-line` | A line, ring, caret or link hover |
+| `--on-accent` | Text and icons on `--accent` |
 
-- Two surfaces and two texts are enough. A gray in between says nothing new.
-- Grays are nearly colourless: a warm gray that turns yellow is wrong.
-- Surfaces step up **one at a time**: page, card, control on the card.
-- Hover is a solid step to the next surface, not a translucent tint that comes out different on every background.
-- Every background token brings its text token. Don't pair them by hand.
+If `--accent-line` is under 3:1 on the page, add a second cue such as weight or a fill, and use a stronger focus ring.
 
-Native apps can also rank text by alpha on black or white (e.g. primary plus three steps) — keep those steps in the theme struct, not inline.
+## Status
 
-### Status
-
-Three roles only, with both light and dark values in the tokens file:
-
-| Role | Job |
+| Token | Job |
 | --- | --- |
-| `--fresh` | On, done, connected |
-| `--attention` | Needs you, warning |
-| `--danger` | Failed, destructive, recording |
+| `--done` | On, done, connected |
+| `--attention` | Needs the reader, warning |
+| `--danger` | Failed, destructive |
 
-A chip can sit on a subtle tint of its status colour (e.g. `color-mix(in srgb, var(--fresh) 14%, transparent)`). Status always has words too, never colour alone.
+Status always has words too. Greens, ambers and reds are often under 4.5:1 as small text. Then keep the words in `--text` and colour only the dot or icon.
 
-**Check contrast on status text:** many green, amber and red shades fall short of 4.5:1 as small text on light backgrounds or tinted chips. Where they do, keep the words in `--text` and use the status hue for the dot, icon or tint.
+## Pastel tints
 
-### Rules
-- Each colour means one thing. Nothing is coloured for decoration.
-- Brand colours appear only on the brand's own mark.
-- 4.5:1 for all small text, placeholders and disabled labels included.
-- If `--accent-line` is under 3:1 on the page background, never let colour be the only cue: pair it with weight, a fill or an underline, and use a higher-contrast focus ring where WCAG AA (3:1) is required.
-- Both themes everywhere: overlays, menus, pictures (as light and dark pairs), scrollbars, text selection, the browser's bars.
-- `theme-color` and Safari's toolbar match the page in both themes.
-- No white flash in the dark: the page's background is inline in the HTML, before any script or stylesheet.
-- A landing page may have one theme, if that's the product's look. Then it's a decision, not a leftover.
+Use them when the reader has to tell several kinds of thing apart at a glance: categories, tags, people, calendars, chart areas. If the kinds don't matter to the reader, use neutrals.
+
+**Each tint has one meaning, written beside it in the tokens file:**
+
+```css
+/* Tints. Each hue means one team, on every screen. */
+--tint-design-hue: 300;
+--tint-research-hue: 230;
+--tint-sales-hue: 180;
+```
+
+**Only the hue changes.** Lightness and strength are the same for all, so no category looks more important than another:
+
+| | Background | Text and icon on it |
+| --- | --- | --- |
+| Light | `oklch(0.93 0.03 <hue>)` | `oklch(0.42 0.07 <hue>)` |
+| Dark | `oklch(0.32 0.04 <hue>)` | `oklch(0.88 0.05 <hue>)` |
+
+These pairs are above 6:1 at every hue. If the project already has a pastel palette, use that and keep the same rules.
+
+- Six at most, with hues at least 40 degrees apart. More kinds than that need words, icons or grouping.
+- The same meaning has the same tint everywhere: the tag, the filter, the calendar, the chart.
+- Keep category hues away from the status colours and the accent. If one has to be near red, amber or green, never show it beside a status.
+- Large areas stay neutral. Tint the tag, the icon's background, the chart area or the event, not the page.
+- Always with a word or an icon.
+- Chart lines need more contrast than a pastel gives: 3:1 against the background. Use the text colour of the pair for the line and the tint for the area.
+
+## Everywhere
+
+- Brand colours only on that brand's own mark.
+- Both themes cover overlays, menus, pictures, scrollbars, text selection and the browser's bars (`theme-color`).
+- No white flash in the dark: the page background is inline in the HTML, before any script or stylesheet.
+- A landing page may have one theme, if that was decided.
 
 ## Corners, lines, shadows, glass
 
-- Keep a small set of corner tokens named by what a thing is — for example: mark (tags, keys), control (buttons, fields), surface (cards, menus, panels), and full/pill (switches, dots, thin lines). Pick sizes that fit the product's own density and character (ask the user if the project has none yet) rather than reusing one fixed scale across apps.
-- Nested corners share a centre: `outer = inner + gap`. Two similar things with different roundness is a bug.
-- One hairline weight, one hairline colour.
-- Shadows only under what floats, and soft. A heavy shadow was rejected each time. No shadow on translucent glass.
-- Glass is nearly solid where words are read. Where the platform has no blur, the surface is solid.
-
-## Starter structure, web and native
-
-Web: use [../assets/tokens.css](../assets/tokens.css) as a **structural template**, fill in the project's own palette, font, scale and corners (ask the user if undecided), and delete what the project doesn't use. Type styles can be consumed as `font: var(--type-body)`, with tracking beside the display/heading styles.
-
-Native: group the same kinds of slots in one theme module (adjust the numbers to match the app):
-
-```rust
-pub struct Type;      // 3-4 sizes + weights, named by role
-impl Type {
-    pub const META: f32 = /* ... */;
-    pub const BODY: f32 = /* ... */;
-    pub const TITLE: f32 = /* ... */;
-    pub const DISPLAY: f32 = /* ... */;
-}
-
-pub struct Radius;    // small set of corner roles, matched to the app's density
-impl Radius {
-    pub const CHIP: f32 = /* ... */;
-    pub const CONTROL: f32 = /* ... */;
-    pub const CARD: f32 = /* ... */;
-    pub const SHEET: f32 = /* ... */;
-}
-
-pub struct Metrics;   // shared heights and widths
-impl Metrics {
-    pub const CONTROL: f32 = /* ... */;
-    pub const NAV_ROW: f32 = /* ... */;
-    pub const SIDEBAR: f32 = /* ... */;
-    pub const PAGE: f32 = /* ... */;
-}
-```
-
-## Keeping it true with a lint
-
-A rule nobody checks drifts. In a project that will live, add the check to the same command as types and tests. It should fail on, outside the tokens file:
-
-- raw colours (`#hex`, `rgb(`, `hsl(`, `oklch(`), sizes, times and `cubic-bezier(`
-- one-off classes in brackets, and classes no token makes
-- raw numbers in `style`, `animate`, `transition` and `variants` props, and in `setTimeout`
-- direct imports of the motion library outside the folder that names the movements
-- more text sizes, grays or spaces than agreed: a test that counts them
-
-In React, do it with the TypeScript parser, and ask Tailwind's own design system which classes exist. `scripts/check-ui.mjs` in this skill is the rough version that works anywhere.
+- Three radii and full. Pills and rounded buttons don't mix, unless pills have one job of their own.
+- `outer = inner + gap`. In CSS: `calc(var(--radius-control) + var(--space-tight))`.
+- One hairline.
+- Two soft shadows: menus and dialogs. None on translucent surfaces.
+- Glass is nearly solid where words are read. Without blur support, the surface is solid.

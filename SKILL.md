@@ -1,139 +1,163 @@
 ---
 name: ui-polish
-description: Mihai's UI rules, gathered from polishing work in real projects. Use for ANY UI work in any project, web, native (GPUI, SwiftUI) or landing page - building a screen or component, restyling, fixing spacing, type, colour or alignment, writing interface text, adding hover, motion, loading or empty states, setting up design tokens, or reviewing and polishing what exists. Covers a centralized design system as the single source of truth, reusing existing tokens and asking before adding new ones, 3-4 text sizes, a few named distances, a restrained palette, commas instead of middots, no layout shift, calm hover and motion, and a final checklist with a script that finds violations. Use it even when only a small visual tweak is asked for.
+description: Rules for consistent, restrained interfaces in any project, web, native or landing page. Use for ANY UI work - building a screen or component, restyling, fixing spacing, type, colour or alignment, writing interface text, adding hover, motion, loading or empty states, setting up design tokens, or reviewing what exists - even when only a small visual tweak is asked for. Use it too when an interface has collected too many font sizes, margins, corner radii, grays or durations and needs to come down to a few. Sets a hard limit for each kind of value, one tokens file, one component per thing, colours that each mean something, no layout shift, calm motion and plain words, with a script that counts the values in use. Works alongside rethink-ui, prototype, anti-slop, emil-design-eng and the other design and motion skills by deciding which values they may use.
 ---
 
 # UI polish
 
-How Mihai wants interfaces to look, read and behave. The rules come from what they corrected, removed or wrote down in their own projects.
+## The main rule: consistency
 
-The taste in one line: **few values, each with one meaning; nothing on screen that isn't needed; nothing moves that shouldn't.**
+**Things with the same job have the same value, everywhere. A new value needs a new job.**
 
-## Order of authority
+Interfaces drift because each change picks a number that looks right where it stands. After a while there are 20 font sizes, 40 margins and 19 corner radii. So never pick a number. Name the job, then use the value that job already has.
 
-1. What the user says now.
-2. The project's own rules: `AGENTS.md`, `CLAUDE.md`, its design doc, its tokens file.
+### Limits
+
+For the whole product, not for each page:
+
+| Kind | At most | Jobs |
+| --- | --- | --- |
+| Text sizes | 4 | title, heading, body, small |
+| Font weights | 3 | text 400, label 500, title 600 |
+| Font families | 2 | one for everything, one mono for code only |
+| Spaces | 4 | tight, group, inside, apart |
+| Corner radii | 3, and full | mark, control, surface |
+| Control heights | 2 | normal, small |
+| Icon sizes | 2 | normal, small |
+| Neutrals | 5 | page, surface, raised, muted, text |
+| Accent | 1 family | fill, soft, line, text on it |
+| Status colours | 3 | done, attention, danger |
+| Pastel tints | 6 | one meaning each, only if needed |
+| Shadows | 2 | menus, dialogs |
+| Durations | 3 | fast, enter, move |
+| Curves | 3 | out, in-out, drawer |
+
+- Fewer is better. A limit is not a target.
+- If the project's tokens file already sets other numbers on purpose, follow it. If it has simply grown past these limits, say so and offer to consolidate.
+- Landing pages may add one display text size and one section space. Nothing else.
+
+## Which instruction wins
+
+1. What the user asks for now.
+2. The project's own rules: `AGENTS.md`, `CLAUDE.md`, a design doc, its tokens file.
 3. This skill.
-4. Other design skills and general good practice.
+4. Other design skills.
 
-Every project has its own look — palette, font, scale and corners — kept in its own tokens file. This skill governs the **structure**: few values, named by job, in one place, reused everywhere. Never force one project's look onto another.
+Each project keeps its own palette, font, scale and corners. Never carry one project's look into another.
 
 ## How to work
 
-1. **Find the source of truth.** Look for `tokens.*`, `theme.*`, `:root`, a `Theme` struct, a design doc, and the shared components. Read them before writing anything. If there's none yet, agree on the project's palette, font, scale and corners with the user, then create one using [assets/tokens.css](assets/tokens.css) and [references/tokens.md](references/tokens.md) as a structural template.
-2. **Look for the component that already exists.** The same thing is the same component everywhere. If the user points at a part of the app as the example, reuse that exact part, don't design a variation of it.
-3. **Reuse existing tokens and components.** Read the reference for what you're touching (table below). Do not invent new colours, sizes, spaces, corners or durations on your own — if nothing existing fits, **ask the user first** before adding a new token.
-4. **Fix the cause, everywhere.** A wrong gap is fixed in the container or the token, never with a measured number on one element. Then look for the same defect in the rest of the app and fix it there too.
-5. **Check it**: run the script, then go through the checklist at the end.
+1. **Count.** Run `node <this skill's folder>/scripts/check-ui.mjs <src>`. It lists every text size, space, radius, duration and colour in use, and how often.
+2. **Find the source of truth**: `tokens.*`, `theme.*`, `:root`, a Tailwind `@theme`, a `Theme` struct, the shared components. If there is none, agree on palette, font, scale and corners with the user, then create it from [assets/tokens.css](assets/tokens.css).
+3. **Reuse.** For each value you're about to write, name its job and take that token. If the value you had in mind is close to a token, the token is right. For each element, look for the component that already does it.
+4. **Ask before adding.** If no token has that job, show the closest ones, say why they don't fit, and ask. The one exception is a pastel tint, see Colour.
+5. **Fix the cause, everywhere.** Correct the token, the container or the shared component, never one instance with a measured number. Then fix the same defect in the rest of the app.
+6. **Check** with the list at the end.
 
-When a visual choice is open and the project doesn't answer it — including adding a new token or choosing a new project's palette, font or corner radius — ask. When a structural rule is answered here, don't ask, just do it. A redesign changes structure people can see, not only token values.
+If the count is over the limits and the task is to clean up, follow [references/consolidate.md](references/consolidate.md). If the task is something else, don't make it worse: use the nearest existing tokens, and report the count.
+
+Read the reference for what you touch. For a new screen or a full polish pass, read them all.
 
 | Touching | Read |
 | --- | --- |
-| Tokens, colours, themes, a new project's setup, a design lint | [references/tokens.md](references/tokens.md) |
+| Tokens, colours, tints, corners, a new project's setup | [references/tokens.md](references/tokens.md) |
+| Too many values, an inconsistent project | [references/consolidate.md](references/consolidate.md) |
 | Spacing, alignment, type, page structure | [references/layout-and-type.md](references/layout-and-type.md) |
-| Buttons, fields, menus, rows, cards, sheets, hover, focus, keyboard | [references/components.md](references/components.md) |
-| Animation, transitions, scrolling, loading, skeletons, layout shift | [references/motion-and-loading.md](references/motion-and-loading.md) |
+| Buttons, fields, menus, rows, cards, hover, focus, keyboard, states | [references/components.md](references/components.md) |
+| Motion, scrolling, loading, layout shift | [references/motion-and-loading.md](references/motion-and-loading.md) |
 | Any words in the interface | [references/words.md](references/words.md) |
-| Phones, tablets, touch, landing pages, screenshots, product pictures | [references/mobile-and-landing.md](references/mobile-and-landing.md) |
-| Two rules that seem to disagree, or an idea that may have been rejected before | [references/decisions.md](references/decisions.md) |
+| Phones, landing pages, product pictures | [references/mobile-and-landing.md](references/mobile-and-landing.md) |
 
-A whole new screen or a full polish pass touches all of them: read them all. If `references/projects.local.md` exists, it has notes on the user's own projects: read it when working in one of them.
+## Rules
 
-## The rules that always hold
-
-### One source of truth
-- Every colour, size, space, font, corner, shadow, layer, duration and curve is set in **one file**. Nothing outside it holds a raw value: no hex, no px, no ms, no `p-[13px]`.
-- Names say what a value is **for**, not what it looks like. Always reuse the existing token with the same job.
-- **Ask before adding.** Never introduce a new colour, text size, spacing step, corner radius, shadow or duration on your own. If no existing token fits, ask the user first, explain why existing ones fall short, and document the reason in a comment once approved.
-- As few as possible. A shade, size or radius almost like another is noise.
-- No hardcoded number where a shared `gap` or structure can do it.
+### Values
+- Every value lives in one tokens file. Outside it there is no hex, px, ms or `p-[13px]`.
+- A token is named for its job (`--space-group`), not for its look (`--gray-3`), its size (`--space-16`) or its place (`--card-title-margin`).
+- Two tokens with the same job are one token. Merge them.
 
 ### Type
-- **Three or four text sizes, and no others.** Each style sets size, line height, tracking and weight together.
-- One font family, plus a mono for code only. Weights 400, 500 and 600, bold almost never.
-- The same kind of thing has the same size, weight and colour everywhere: all titles, all descriptions, all labels, all links.
-- Rank with text colour against muted and with space, not with ever more sizes.
-- Easily readable: larger rather than smaller, and 16px at least in a web app and in anything typed into on a touchscreen.
+- A style sets size, line height, tracking and weight together. Use the style, never the parts.
+- The same kind of text looks the same on every page: all titles, all labels, all descriptions, all links.
+- To rank text, change its colour (text or muted), its weight or the space around it. Don't add a size.
+- 16px at least for body text on the web, and for anything typed into on a touchscreen.
 
 ### Space
-- **A few distances, each meaning one relation**, chosen by how two things relate and never by eye (for example: tight inside a control, group for what belongs together, inside around/between cards, apart between parts of a page).
-- The container sets the gap. Children have no margins of their own.
-- The user measures from **ink to ink** with a ruler on the screen, and sees 2px. Equal gaps are equal on the glyphs, not only in the CSS.
-- Top padding equals bottom padding. Left edges line up from header to footer.
+- Choose by how two things relate: **tight** inside a control or between a name and its detail, **group** for things that belong together, **inside** for a card's padding and the gap between cards, **apart** between parts of a page.
+- The container sets the gap. A component has no outer margin.
+- Gaps of one kind are equal: top and bottom, left and right, first and last, on every page.
+- Left edges line up from header to footer.
 
 ### Colour
-- Neutrals plus **one accent family**, each shade named for its job (fill, soft highlight, line/ring, text on accent). Green, amber/orange and red only for status. Each colour means one thing.
-- Grays are few and nearly colourless (two surfaces above the page and two text levels are usually enough). A warm gray that turns yellow is wrong.
-- Light and dark are both finished work, and both meet 4.5:1 for text. Check contrast on status colours and accent lines too: see tokens.md.
+- Every colour has one meaning, and each meaning has one colour. If you can't say what a colour tells the reader, use a neutral.
+- One accent family for the main action and what is selected. Green, amber and red only for status.
+- **Pastel tints of other hues are allowed when they carry information**: categories, tags, people, calendars, chart series. You may add one without asking if it follows the recipe in [references/tokens.md](references/tokens.md), is named for its meaning (`--tint-design`, not `--tint-purple`), and you say so in your reply. Same meaning, same tint on every screen.
+- Never a tint for decoration, to fill an empty area or to tell cards apart that don't differ.
+- Colour is never the only sign. A word or an icon says the same.
+- 4.5:1 contrast for text, in light and dark.
+
+### Corners, lines, shadows
+- A radius follows what the thing is: mark (tags, keys), control (buttons, fields), surface (cards, menus, dialogs), full (switches, avatars, dots).
+- Nested corners share a centre: outer radius = inner radius + the gap between them.
+- One hairline weight and colour, only between rows of a list or around a field or card. Between sections, use space.
+- Shadows only under what floats.
+
+### Components
+- One thing is one component. If it exists twice, delete one.
+- Everything on a row has the same height: field, button, select, icon button.
+- One accent button on a page. The rest are quiet.
+- Every control has all its states, and they look the same across controls: hover, press, focus, selected, disabled, busy, error.
+
+### Stability and motion
+- Nothing shifts when content loads, when typing, picking or refreshing. Late content has its place kept.
+- Motion uses the three durations and the project's curves. Only `transform` and `opacity`, with reduced motion handled.
+- Hover changes colour only.
 
 ### Words
-- **No middots (`·`) and no bullets between words. Use commas**, or parentheses for a status.
-- No arrows or chevrons as decoration on buttons and links. No ALL CAPS.
-- Short, plain sentences in the reader's own words. No slogans, no wordplay, nothing that sounds written by an AI.
-- Nothing said twice, and nothing the screen already shows.
+- Short, plain sentences in the reader's words. Sentence case. No slogans.
+- Commas between facts, parentheses for a status. No middots, bullets or bars between words.
+- One name for one thing. Nothing said twice.
 
-### Restraint
-- The least chrome that works. Details show when asked for.
-- **No horizontal rules between sections**, under titles or in dialogs: space does that. Hairlines only between rows of a real list or around a field or card.
-- No decorative illustrations, icon tiles, gradient blobs, sparkles, badges or cards that hold nothing.
-- One main action per page in the accent. Everything else is quiet.
+### Don't use
+Eyebrow labels, ALL CAPS, monospace outside code, arrows or chevrons on buttons and links, underlines on standalone links, rules between sections, cards inside cards, icon tiles, decorative illustrations, gradient blobs, sparkles, badges for normal states, heavy shadows, yellowish grays, smooth-scroll libraries, fake progress.
 
-### Controls
-- Everything on one row has exactly the same height: field, button, select, stepper, mic, key badge.
-- Few corner sizes, chosen by what a thing is and kept in the tokens file. Nested corners follow each other: outer = inner + the gap. No circle inside a circle.
-- Selected is stronger than hover. Menus are as wide as their button.
+## With other skills
 
-### Stability
-- **No layout shift, ever.** Anything that arrives late has its place kept. Nothing moves when typed in, picked or refreshed.
-- What a page shows arrives together. No lazy loading of content, no blurry-then-sharp, no flash of white in the dark.
-- State survives a refresh: scroll position, open item, panel widths, drafts.
-- Never poll. React to the event, or wake at the exact time something is due.
+The other skills decide what to build and how it behaves. This one decides which values it uses. When another skill gives a number, find the token with that job, or the nearest one, and use it. Don't copy the number in.
 
-### Motion
-- Quick, ease-out, small: 240 ms in, 150 ms out, 8px at most. It leaves quicker than it arrives.
-- A thing moves in one piece, appears where it belongs, and closes the way it opened.
-- Only `transform` and `opacity`. Reduced motion keeps fades and drops travel.
-- Hover is calm: the colour changes on the thing itself. Nothing slides, fills in or grows an underline.
+| Skill | It decides | This skill adds |
+| --- | --- | --- |
+| `rethink-ui` | The idea, the stages, the prototype | In stages 1 to 4 a prototype may try new values, in its own file. At stage 5 every value becomes an existing token, or is proposed to the user as a new one |
+| `prototype` | How variants differ | Variants use the project's tokens and differ in structure. The variant picker keeps its own spec and is not judged by these rules |
+| `ui-research` | What good products do | Take the behaviour. Translate measured sizes and times to the project's tokens |
+| `anti-slop` | What reads as generated | Both apply. The stricter rule wins |
+| `emil-design-eng`, `animate`, `choreograph` | Whether something moves, which properties, the order, how it exits | The time and curve are one of the motion tokens. Hover stays colour only |
+| `gestures`, `apple-design`, `animate-expo` | Tracking, springs, momentum, materials | One shared spring. Colours, type, corners and spaces from the tokens |
+| `improve-animations`, `review-animations` | What is wrong with existing motion | Fixes reuse the motion tokens and add no new ones |
+| `pick-ui-library` | Which library | Its default theme is replaced by the project's tokens before it ships |
+| `fix-layout-shift`, `mobile-native`, `break-ui` | How to find and fix those problems | The fix uses tokens and shared components |
+| `learn-taste` | How to record a correction | A rule for one project goes in that project. A rule for all of them can go here |
 
-### Reach
-- Everything clickable works from the keyboard, in reading order. The focus ring shows only after a key moved the focus.
-- 44px targets on touch. No hover looks there, no sideways scroll, no keyboard opening by itself.
-
-## Other skills
-
-Use them for depth. This one decides where they differ.
-
-- `animate`, `review-animations`, `animation-performance` for building and judging motion.
-- `mobile-native` for phone fixes, `break-ui` for worst-case data, `web-design-guidelines` for an accessibility review.
-- `visual-pr` when the work becomes a pull request, `prototype` when the user wants to compare versions.
+If a skill isn't installed, the rules here are enough on their own.
 
 ## Before saying it's done
 
-Run the checker on the UI source. It only reads:
-
 ```bash
-node <this skill's folder>/scripts/check-ui.mjs <src> [--tokens <token file>] [--all]
+node <this skill's folder>/scripts/check-ui.mjs <src> [--tokens <file or folder>] [--limit text=5] [--all]
 ```
 
-"Fix" lines break a rule. "Look" lines need eyes. A deliberate exception gets `ui-ok: <why>` in a comment on that line or the one above. Judge only what your change touches; mention older problems, don't rewrite the project unasked. If the project has its own design check, run that too.
+It only reads. It compares the values in use with the limits, suggests the nearest token for raw values, and lists broken rules. A deliberate exception gets `ui-ok: <why>` in a comment on that line or the one above. Judge what your change touches, and mention older problems without fixing them unasked. If the project has its own design check, run that too.
 
-Then, from the running app where you're able and allowed to look at it:
+Then look at the running app:
 
-- [ ] No new text size, space, colour, corner or duration was added without asking the user first and placing it in the tokens file.
-- [ ] Same kind of thing, same component, size, colour and name, here and on the other pages.
-- [ ] Equal gaps measured ink to ink. Controls on a row have equal heights. Left edges line up.
-- [ ] Light and dark. Wide desktop (1440), tablet, phone (390). Nothing cut off, no sideways scroll.
-- [ ] Longest and emptiest data: long names and URLs, zero items, huge counts, missing pictures.
-- [ ] Nothing moves on load, refresh, typing, picking or opening. No white flash.
-- [ ] Hover, press, focus, selected, disabled, busy, empty and error all exist and look like the rest of the app.
-- [ ] Keyboard only: reach it, use it, Esc out of it, and focus comes back.
-- [ ] Every word read once more: commas and no middots, short, true, nothing repeated.
-- [ ] Anything that can be deleted is deleted.
-- [ ] Web: Safari as well as Chromium, and no console errors.
+- [ ] The change added no new value, or the user approved it and it's in the tokens file. No count went up.
+- [ ] The same thing is the same component, size, colour and name as on the other pages.
+- [ ] Every colour that isn't a neutral has a meaning you can name.
+- [ ] Equal gaps are equal, controls on a row have one height, left edges line up.
+- [ ] Light and dark, at 1440, tablet and 390 wide. Nothing cut off, no sideways scroll.
+- [ ] Long names, zero items, huge counts, missing pictures.
+- [ ] Nothing moves on load, refresh, typing or picking.
+- [ ] Hover, press, focus, selected, disabled, busy, empty and error all exist.
+- [ ] Keyboard only: reach it, use it, Esc out, and focus comes back.
+- [ ] Every word is needed, true and said once.
 
-Report what was checked and what wasn't. If the look wasn't seen, say so and name the spots worth a look. Some projects keep visual checks for the user: follow that, and never take over their screen.
-
-## Keeping this skill current
-
-When the user corrects something visual in a way that would hold in other projects too, offer to add it here: the rule in the matching reference, and in this file only if it always holds. If it replaces an older rule, change that rule, don't add a second one.
+Report what you checked and what you didn't. If you haven't seen it running, say so.
